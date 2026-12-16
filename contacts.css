@@ -1,0 +1,64 @@
+.contact-stack {
+  position: fixed;
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 9999;
+  display: grid;
+  gap: 10px;
+  justify-items: left;
+  pointer-events: none;
+}
+.contact-stack a {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #c5a746;
+  border-radius: 50%;
+  background: #229ED9;
+  color: white;
+  box-shadow: 0 2px 8px #0003;
+}
+.contact-stack a:focus-visible {
+  outline: 3px solid #342a0d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white;
+}
+@media (max-width: 600px) {
+  .contact-stack a { width: 46px; height: 46px; }
+}
+
+.contact-stack .whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  height: 56px;
+  padding: 0 19px;
+  border: 2px solid #d8b554;
+  border-radius: 999px;
+  background: #00843e;
+  color: white;
+  font: 700 18px/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px #14381f40;
+}
+.contact-stack .whatsapp:hover { background: #006d34; }
+
+/* Keep the booking button below the scrollable content on narrow screens. */
+@media (max-width: 1200px) {
+  html { overflow: hidden; }
+  body {
+    height: calc(100vh - 80px - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 80px - env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+  }
+  .contact-stack .whatsapp {
+    height: 52px;
+    padding: 0 15px;
+    font-size: 17px;
+  }
+}
