@@ -26,8 +26,6 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="he_IL">
-  <meta property="og:video" content="https://www.youtube.com/watch?v=yXYqdsdBw4I">
-  <meta property="og:video:type" content="text/html">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +37,6 @@
   <link rel="preload" as="image" href="https://i.postimg.cc/25X72JpD/47-F699-D2-4-D62-4565-AB13-066240-EC2593.png">
   <link rel="preload" as="image" href="https://i.postimg.cc/6px8nnCk/0-CB28-C10-4530-4-DF6-897-A-25-F7-A9-DB1-BE5.png">
   <link rel="preload" as="image" href="https://i.postimg.cc/K836D1hB/IMG-3073.jpg">
-  <link rel="preload" as="image" href="https://img.youtube.com/vi/yXYqdsdBw4I/maxresdefault.jpg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='6' font-size='48'%3E🪷%3C/text%3E%3C/svg%3E">
   <meta name="theme-color" content="#c5a746"/>
@@ -78,11 +75,7 @@
     /* layout */
     .layout{ max-width:1200px; margin:0 auto; padding:0 12px }
     .grid{ display:grid; grid-template-columns:1fr; gap:18px; max-width:640px; margin-inline:auto }
-    @media (min-width:1024px){
-      .layout{ display:grid; grid-template-columns:minmax(0,740px) 320px; gap:24px; align-items:start }
-      .grid{ max-width:none; margin:0 }
-      .aside{ position:sticky; top:88px; height:fit-content }
-    }
+    @media (min-width:1024px){ .grid{ max-width:740px } }
 
     /* cards */
     .card{ border:none; border-radius:14px; padding:12px; text-align:center; background:transparent }
@@ -98,18 +91,6 @@
       padding:10px 14px; border:1px solid rgba(197,167,70,.7); border-radius:12px;
       background:rgba(255,255,255,.15); backdrop-filter:blur(4px);
       color:var(--ink); font-size:1rem
-    }
-
-    /* video shorts */
-    .shorts-wrap{ max-width:300px; margin:10px auto 0; position:relative }
-    .shorts-box{ position:relative; padding-top:170%; border-radius:12px; overflow:hidden;
-      background:#000; box-shadow:0 6px 16px rgba(0,0,0,.14) }
-    .shorts-box iframe{ position:absolute; inset:0; width:100%; height:100%; border:0 }
-    .shorts-poster{ position:absolute; inset:0; background:center/cover no-repeat; transition:opacity .6s }
-    .shorts-box.loaded .shorts-poster{ opacity:0 }
-    .sound-toggle{
-      position:absolute; right:8px; bottom:8px; font-size:.95rem; padding:7px 11px;
-      border:1px solid rgba(197,167,70,.65); border-radius:9px; background:#fff9; cursor:pointer; color:#333
     }
 
     /* sakura */
@@ -129,8 +110,10 @@
     .mini-btn{ padding:9px 14px; border:1px solid rgba(197,167,70,.6); border-radius:10px; background:#fff; color:var(--ink) }
 
     footer{ max-width:1200px; margin:36px auto 48px; padding:0 12px; text-align:center }
+    @media (max-width: 520px){ footer{ padding-left: 72px } }
     .foot-line{ margin:6px 0 }
     .foot-line a{ border-bottom:1px dashed rgba(197,167,70,.45) }
+    .foot-line a[href^="tel:"]{ white-space:nowrap }
 
     header,.layout,footer{ position:relative; z-index:2 }
     .sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px;
@@ -160,7 +143,7 @@
     gtag('js',new Date());
     gtag('config','G-C7ZYDZ8G5Y');
   </script>
-  <link rel="stylesheet" href="whatsapp.css">
+  <link rel="stylesheet" href="contacts.css">
 </head>
 
 <body>
@@ -252,25 +235,6 @@
       <!-- (PANDA УДАЛЕНА) -->
 
     </section>
-
-    <!-- Видео сайдбар -->
-    <aside class="aside">
-      <section class="shorts-wrap" aria-label="AUMA intro video">
-        <div class="shorts-box">
-          <iframe
-            id="aumaShorts"
-            src="https://www.youtube.com/embed/yXYqdsdBw4I?autoplay=1&mute=1&loop=1&playlist=yXYqdsdBw4I&modestbranding=1&playsinline=1&rel=0&enablejsapi=1"
-            title="AUMA • Tantra Massage — video"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen
-            loading="lazy"></iframe>
-          <div class="shorts-poster" style="background-image:url('https://img.youtube.com/vi/yXYqdsdBw4I/maxresdefault.jpg');"></div>
-          <button class="sound-toggle" id="soundToggle">Sound: Off</button>
-        </div>
-        <div class="sr-only">וידאו אנכי בסגנון Reels/Shorts של AUMA.</div>
-      </section>
-    </aside>
-
   </main>
 
   <!-- Подвал -->
@@ -297,11 +261,6 @@
       <div class="actions"><button class="mini-btn" data-close="michael">Close</button></div>
     </div>
   </div>
-
-  <!-- Плавающая кнопка Telegram -->
-  <a href="https://t.me/Aumatherapy" target="_blank" rel="noopener"
-     aria-label="Telegram"
-     style="position:fixed;right:16px;bottom:16px;padding:12px 14px;border:1px solid #c5a746;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);color:#fff;text-decoration:none;z-index:9999;">💬 Telegram</a>
 
   <!-- Тихий SEO-текст -->
   <p class="sr-only">Auma.life – קליניקה פרטית לעיסוי בחיפה: עיסוי רפוי, עיסוי מפנק, טנטרה בחיפה, עיסוי בקליניקה פרטית.</p>
@@ -330,27 +289,8 @@
     })();
   </script>
 
-  <!-- Видео/попапы/звук -->
   <script>
     (function(){
-      const iframe = document.getElementById('aumaShorts');
-      const btn = document.getElementById('soundToggle');
-
-      iframe?.addEventListener('load',()=>{
-        iframe.parentElement.classList.add('loaded');
-      });
-
-      if(iframe && btn && window.postMessage){
-        let muted = true;
-        btn.addEventListener('click', function(){
-          muted = !muted;
-          const cmd = muted ? 'mute' : 'unMute';
-          iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:cmd,args:[]}),'*');
-          iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
-          btn.textContent = muted ? "Sound: Off" : "Sound: On";
-        });
-      }
-
       // Открытие/закрытие модалок
       document.querySelectorAll('[data-open="michael"]').forEach(a=>{
         a.addEventListener('click',e=>{
@@ -374,11 +314,18 @@
       });
     })();
   </script>
-  <a class="whatsapp-fab" href="https://wa.me/972552918156" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-      <path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/>
-    </svg>
-  </a>
+  <div class="contact-stack">
+    <a href="https://t.me/Aumatherapy" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M3 15 27 5q2-.8 1.6 1.6l-4 20q-.3 1.8-2 1L15 22l-4 3.6.6-6.7L24 9l-15 8.5-6-1q-2-.6 0-1.5Z"/>
+      </svg>
+    </a>
+    <a href="https://wa.me/972552918156" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/>
+      </svg>
+    </a>
+  </div>
 </body>
 </html>
