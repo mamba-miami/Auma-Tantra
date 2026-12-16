@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Главная страница (теперь index-v7.html) -->
+  <!-- Главная страница -->
   <url>
-    <loc>https://auma.life/index-v7.html</loc>
-    <lastmod>2025-08-26</lastmod>
+    <loc>https://auma.life/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,7 +12,7 @@
   <!-- Лендинг -->
   <url>
     <loc>https://auma.life/landing.html</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -20,7 +20,7 @@
   <!-- Страница с информацией -->
   <url>
     <loc>https://auma.life/info.html</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
