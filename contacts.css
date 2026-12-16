@@ -17,11 +17,10 @@
   height: 52px;
   border: 1px solid #c5a746;
   border-radius: 50%;
-  background: #11664e;
+  background: #229ED9;
   color: white;
   box-shadow: 0 2px 8px #0003;
 }
-.contact-stack a:hover { background: #084e3b; }
 .contact-stack a:focus-visible {
   outline: 3px solid #342a0d;
   outline-offset: 3px;
