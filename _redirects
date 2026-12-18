@@ -1,2 +1,10 @@
+# Netlify only. Never redirect auma.life back to itself.
+https://deft-pixie-1c07e5.netlify.app/index-v7.html  https://auma.life/             301!
+https://deft-pixie-1c07e5.netlify.app/index-v7       https://auma.life/             301!
+https://deft-pixie-1c07e5.netlify.app/index.html     https://auma.life/             301!
+https://deft-pixie-1c07e5.netlify.app/info           https://auma.life/info.html    301!
+https://deft-pixie-1c07e5.netlify.app/landing        https://auma.life/landing.html 301!
+https://deft-pixie-1c07e5.netlify.app/*              https://auma.life/:splat       301!
+
 /index-v7.html  /  301!
 /index-v7       /  301!

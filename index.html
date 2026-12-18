@@ -92,11 +92,6 @@
       color:var(--ink); font-size:1rem
     }
 
-    /* sakura */
-    .leaf{ position:fixed; top:-12vh; pointer-events:none; z-index:99999;
-      opacity:.42; width:28px; height:auto; filter:saturate(140%); animation:sakuraFall linear infinite; }
-    @keyframes sakuraFall{ 0%{transform:translate3d(0,-12vh,0) rotate(0)} 50%{transform:translate3d(6vw,48vh,0) rotate(90deg)} 100%{transform:translate3d(0,110vh,0) rotate(180deg)} }
-
     /* modal */
     .overlay{ position:fixed; inset:0; display:none; align-items:center; justify-content:center;
       background:rgba(255,255,255,.55); z-index:10000; }
@@ -134,15 +129,8 @@
   }
   </script>
 
-  <!-- GA -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C7ZYDZ8G5Y"></script>
-  <script>
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js',new Date());
-    gtag('config','G-C7ZYDZ8G5Y');
-  </script>
   <link rel="stylesheet" href="contacts.css?v=08818cd95b">
+  <script defer src="/analytics.js"></script>
 </head>
 
 <body>
@@ -264,30 +252,6 @@
   <!-- Тихий SEO-текст -->
   <p class="sr-only">Auma.life – קליניקה פרטית לעיסוי בחיפה: עיסוי רפוי, עיסוי מפנק, טנטרה בחיפה, עיסוי בקליניקה פרטית.</p>
 
-  <!-- Лепестки сакуры -->
-  <script>
-    (function(){
-      document.querySelectorAll('.leaf').forEach(n=>n.remove());
-      const isMob = matchMedia('(max-width: 600px)').matches;
-      const COUNT = isMob ? 16 : 28;
-      const IMG = "https://i.postimg.cc/cHm5k97s/List-png.png";
-      for (let i=0;i<COUNT;i++){
-        const el = document.createElement('img');
-        el.src = IMG; el.alt = ""; el.className = "leaf";
-        const size = 18 + Math.random()*26;
-        const opac = 0.25 + Math.random()*0.45;
-        const dur  = 17 + Math.random()*11;
-        const del  = (Math.random()*6).toFixed(2);
-        el.style.width = size + "px";
-        el.style.opacity = opac;
-        el.style.left = (Math.random()*100) + "vw";
-        el.style.animationDuration = dur + "s";
-        el.style.animationDelay    = del + "s";
-        document.body.appendChild(el);
-      }
-    })();
-  </script>
-
   <script>
     (function(){
       // Открытие/закрытие модалок
@@ -319,7 +283,7 @@
         <path fill="currentColor" d="M3 15 27 5q2-.8 1.6 1.6l-4 20q-.3 1.8-2 1L15 22l-4 3.6.6-6.7L24 9l-15 8.5-6-1q-2-.6 0-1.5Z"/>
       </svg>
     </a>
-    <a href="https://wa.me/972552918156" target="_blank" rel="noopener noreferrer" class="whatsapp" lang="he" dir="rtl" aria-label="לקביעת מפגש עכשיו ב-WhatsApp">
+    <a href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" class="whatsapp" lang="he" dir="rtl" aria-label="לקביעת מפגש עכשיו ב-WhatsApp">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
         <path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/>

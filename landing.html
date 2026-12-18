@@ -61,18 +61,11 @@
     .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
     .btn{padding:11px 16px;border:1px solid var(--gold);border-radius:12px;background:#fff}
 
-    /* Sakura */
-    .leaf{position:fixed;top:-12vh;pointer-events:none;opacity:.5;width:26px;filter:saturate(130%);
-      animation:sakura 18s linear infinite}
-    @keyframes sakura{
-      0%{transform:translate3d(0,-12vh,0) rotate(0)}
-      50%{transform:translate3d(8vw,50vh,0) rotate(90deg)}
-      100%{transform:translate3d(0,110vh,0) rotate(180deg)}
-    }
     footer{text-align:center;margin-top:26px;opacity:.8}
     @media (max-width: 360px){ footer{ padding-left: 58px } }
   </style>
   <link rel="stylesheet" href="contacts.css?v=08818cd95b">
+  <script defer src="/analytics.js"></script>
 </head>
 <body>
 
@@ -93,7 +86,7 @@
 
       <div class="cta">
         <a class="btn" href="tel:+972552918156">📞 הזמנה בטלפון</a>
-        <a class="btn" style="padding-inline:14px" href="https://wa.me/972552918156" target="_blank" rel="noopener noreferrer">
+        <a class="btn" style="padding-inline:14px" href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" style="vertical-align:middle" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             <path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/>
@@ -106,28 +99,13 @@
     <footer>© AUMA • Massage Haifa</footer>
   </div>
 
-  <!-- Sakura -->
-  <script>
-    (function(){
-      const COUNT = matchMedia('(max-width:600px)').matches ? 10 : 18;
-      const img = "https://i.postimg.cc/cHm5k97s/List-png.png";
-      for(let i=0;i<COUNT;i++){
-        const el=document.createElement('img');
-        el.src=img; el.alt=""; el.className='leaf';
-        el.style.left = (Math.random()*100)+'vw';
-        el.style.animationDuration = (16+Math.random()*10)+'s';
-        el.style.animationDelay = (Math.random()*6).toFixed(2)+'s';
-        document.body.appendChild(el);
-      }
-    })();
-  </script>
   <div class="contact-stack">
     <a href="https://t.me/Aumatherapy" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
         <path fill="currentColor" d="M3 15 27 5q2-.8 1.6 1.6l-4 20q-.3 1.8-2 1L15 22l-4 3.6.6-6.7L24 9l-15 8.5-6-1q-2-.6 0-1.5Z"/>
       </svg>
     </a>
-    <a href="https://wa.me/972552918156" target="_blank" rel="noopener noreferrer" class="whatsapp" lang="he" dir="rtl" aria-label="לקביעת מפגש עכשיו ב-WhatsApp">
+    <a href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" class="whatsapp" lang="he" dir="rtl" aria-label="לקביעת מפגש עכשיו ב-WhatsApp">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
         <path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/>
