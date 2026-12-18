@@ -35,8 +35,14 @@
   panel.style.cssText = 'position:relative;z-index:3;text-align:center;font:14px/1.5 system-ui;color:#392c20';
   panel.innerHTML = `
     <div style="background:#fffaf2;padding:10px 14px;border-bottom:1px solid #d8b554">
-      ברשותך נשתמש בעוגיות Google Analytics למדידת ביקורים ולחיצות על כפתורי קשר.
-      אפשר לסרב ולהמשיך להשתמש באתר, ולשנות את הבחירה בהגדרות הפרטיות בתחתית הדף.
+      אנו משתמשים בעוגיות לצורך ניתוח ושיפור האתר.
+      <details style="max-width:38rem;margin:4px auto">
+        <summary style="cursor:pointer;text-decoration:underline">פרטים על פרטיות</summary>
+        רק לאחר אישור יופעל Google Analytics. עוגיות ומזהה דפדפן משמשים למדידת ביקורים,
+        מקורות תנועה, סוגי מכשירים, מיקום משוער ולחיצות על כפתורי קשר.
+        אפשר לסרב ולהמשיך להשתמש באתר. הבחירה נשמרת בדפדפן ל־180 יום וניתן לשנות אותה
+        בהגדרות הפרטיות בתחתית הדף. ביטול ההסכמה מפסיק את המדידה ומסיר את עוגיות המדידה של האתר.
+      </details>
       <div><button type="button">אישור</button> <button type="button">סירוב</button></div>
     </div>
     <button type="button" aria-expanded="false">הגדרות פרטיות</button>`;
@@ -48,6 +54,7 @@
 
   function render(show, firstVisit = false) {
     notice.hidden = !show;
+    if (!show) notice.querySelector('details').open = false;
     settings.hidden = show;
     settings.setAttribute('aria-expanded', String(show));
     panel.style.paddingBottom = firstVisit ? '0' : 'calc(150px + env(safe-area-inset-bottom, 0px))';
