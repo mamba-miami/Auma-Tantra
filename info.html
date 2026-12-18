@@ -67,20 +67,6 @@
       box-shadow: 0 0 10px gold;
     }
 
-    .petal {
-      position: fixed;
-      top: -50px;
-      width: 30px;
-      pointer-events: none;
-      z-index: 0;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
-      10% { opacity: 1; }
-      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
-    }
     @media (max-width: 520px) { .buttons { padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)); } }
   </style>
   <link rel="stylesheet" href="contacts.css?v=08818cd95b">
@@ -112,18 +98,6 @@
       <a href="https://www.instagram.com/tantra_terra/" target="_blank" class="btn">Instagram</a>
     </div>
   </div>
-
-  <script>
-    for (let i = 0; i < 15; i++) {
-      const petal = document.createElement("img");
-      petal.src = "https://i.postimg.cc/cHm5k97s/List-png.png";
-      petal.className = "petal";
-      petal.style.left = Math.random() * 100 + "vw";
-      petal.style.animationDuration = (5 + Math.random() * 10) + "s";
-      petal.style.animationDelay = Math.random() * 10 + "s";
-      document.body.appendChild(petal);
-    }
-  </script>
 
   <div class="contact-stack">
     <a href="https://t.me/Aumatherapy" target="_blank" rel="noopener noreferrer" aria-label="Telegram">

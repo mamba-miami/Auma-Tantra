@@ -61,14 +61,6 @@
     .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
     .btn{padding:11px 16px;border:1px solid var(--gold);border-radius:12px;background:#fff}
 
-    /* Sakura */
-    .leaf{position:fixed;top:-12vh;pointer-events:none;opacity:.5;width:26px;filter:saturate(130%);
-      animation:sakura 18s linear infinite}
-    @keyframes sakura{
-      0%{transform:translate3d(0,-12vh,0) rotate(0)}
-      50%{transform:translate3d(8vw,50vh,0) rotate(90deg)}
-      100%{transform:translate3d(0,110vh,0) rotate(180deg)}
-    }
     footer{text-align:center;margin-top:26px;opacity:.8}
     @media (max-width: 360px){ footer{ padding-left: 58px } }
   </style>
@@ -107,21 +99,6 @@
     <footer>© AUMA • Massage Haifa</footer>
   </div>
 
-  <!-- Sakura -->
-  <script>
-    (function(){
-      const COUNT = matchMedia('(max-width:600px)').matches ? 10 : 18;
-      const img = "https://i.postimg.cc/cHm5k97s/List-png.png";
-      for(let i=0;i<COUNT;i++){
-        const el=document.createElement('img');
-        el.src=img; el.alt=""; el.className='leaf';
-        el.style.left = (Math.random()*100)+'vw';
-        el.style.animationDuration = (16+Math.random()*10)+'s';
-        el.style.animationDelay = (Math.random()*6).toFixed(2)+'s';
-        document.body.appendChild(el);
-      }
-    })();
-  </script>
   <div class="contact-stack">
     <a href="https://t.me/Aumatherapy" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">

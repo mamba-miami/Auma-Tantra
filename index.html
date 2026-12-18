@@ -92,11 +92,6 @@
       color:var(--ink); font-size:1rem
     }
 
-    /* sakura */
-    .leaf{ position:fixed; top:-12vh; pointer-events:none; z-index:99999;
-      opacity:.42; width:28px; height:auto; filter:saturate(140%); animation:sakuraFall linear infinite; }
-    @keyframes sakuraFall{ 0%{transform:translate3d(0,-12vh,0) rotate(0)} 50%{transform:translate3d(6vw,48vh,0) rotate(90deg)} 100%{transform:translate3d(0,110vh,0) rotate(180deg)} }
-
     /* modal */
     .overlay{ position:fixed; inset:0; display:none; align-items:center; justify-content:center;
       background:rgba(255,255,255,.55); z-index:10000; }
@@ -256,30 +251,6 @@
 
   <!-- Тихий SEO-текст -->
   <p class="sr-only">Auma.life – קליניקה פרטית לעיסוי בחיפה: עיסוי רפוי, עיסוי מפנק, טנטרה בחיפה, עיסוי בקליניקה פרטית.</p>
-
-  <!-- Лепестки сакуры -->
-  <script>
-    (function(){
-      document.querySelectorAll('.leaf').forEach(n=>n.remove());
-      const isMob = matchMedia('(max-width: 600px)').matches;
-      const COUNT = isMob ? 16 : 28;
-      const IMG = "https://i.postimg.cc/cHm5k97s/List-png.png";
-      for (let i=0;i<COUNT;i++){
-        const el = document.createElement('img');
-        el.src = IMG; el.alt = ""; el.className = "leaf";
-        const size = 18 + Math.random()*26;
-        const opac = 0.25 + Math.random()*0.45;
-        const dur  = 17 + Math.random()*11;
-        const del  = (Math.random()*6).toFixed(2);
-        el.style.width = size + "px";
-        el.style.opacity = opac;
-        el.style.left = (Math.random()*100) + "vw";
-        el.style.animationDuration = dur + "s";
-        el.style.animationDelay    = del + "s";
-        document.body.appendChild(el);
-      }
-    })();
-  </script>
 
   <script>
     (function(){
