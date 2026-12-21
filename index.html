@@ -139,6 +139,16 @@
     header,.layout,footer{ position:relative; z-index:2 }
     .sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px;
       overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+  
+    /* AUMA Journal — isolated editorial link block */
+    .auma-journal-link{grid-column:1/-1;display:grid;gap:14px;text-align:left;background:#f8f1e0;color:#43351c;border:1px solid #c9972f;border-radius:20px;padding:24px;margin:20px 0 12px}
+    .auma-journal-link h2{font-family:Georgia,serif;font-size:clamp(26px,4vw,34px);font-weight:600;margin:0 0 4px;color:#43351c}
+    .auma-journal-link p{color:#72603d;font-size:14px;margin:0}
+    .auma-journal-articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .auma-journal-articles a{display:block;background:#fffaf0;border:1px solid #e0cda4;color:#43351c;border-radius:12px;padding:12px;text-decoration:none;font-size:14px;line-height:1.45}
+    .auma-journal-articles a:hover,.auma-journal-articles a:focus-visible{border-color:#a9781a;color:#a9781a}
+    .auma-journal-all{justify-self:start;display:inline-block;color:#43351c;background:#e9d9b4;border:1px solid #a9781a;border-radius:99px;padding:10px 18px;text-decoration:none;font-weight:600}
+    @media(max-width:650px){.auma-journal-articles{grid-template-columns:1fr}.auma-journal-link{padding:20px}}
   </style>
 
   <!-- Business schema -->
@@ -246,6 +256,18 @@
 
       <!-- (PANDA УДАЛЕНА) -->
 
+    </section>
+    <section class="auma-journal-link" lang="ru" dir="ltr" aria-labelledby="journal-home-title">
+      <div>
+        <h2 id="journal-home-title">AUMA Journal</h2>
+        <p>Заметки о тантре, теле и присутствии · на русском языке</p>
+      </div>
+      <div class="auma-journal-articles">
+        <a href="/journal/tantra-as-presence/">Тантра как инструмент присутствия</a>
+        <a href="/journal/kundalini-reality-and-myths/">Кундалини: реальность и заблуждения</a>
+        <a href="/journal/desired-and-not-losing-yourself/">Быть желанной и не терять себя</a>
+      </div>
+      <a class="auma-journal-all" href="/journal/">Читать журнал →</a>
     </section>
   </main>
 
