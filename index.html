@@ -85,24 +85,32 @@
     }
     .caption{ font-size:1rem; line-height:1.45; margin:10px 0 }
     .tags{ margin-top:8px; font-size:.9rem; opacity:.95 }
-    .button-group{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px }
+    .button-group{
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px; width:100%; max-width:350px; margin:10px auto 0;
+    }
     .btn{
       padding:10px 14px; border:1px solid rgba(197,167,70,.7); border-radius:12px;
       background:rgba(255,255,255,.15); backdrop-filter:blur(4px);
       color:var(--ink); font-size:1rem
     }
 
-    /* Primary booking action — secondary buttons retain their original styling. */
-    .button-group .btn-booking{
-      flex:0 0 100%; box-sizing:border-box; min-height:48px;
-      display:flex; align-items:center; justify-content:center;
-      padding:12px 16px; border-color:#b99a41;
-      background:#e3c66f; color:#493914; font-weight:700;
-      box-shadow:0 3px 10px rgba(107,87,32,.16);
-      text-align:center;
+    /* Compact, equal-sized triangular booking group. */
+    .button-group .btn{
+      display:flex; align-items:center; justify-content:center; gap:5px;
+      box-sizing:border-box; min-width:0; height:52px; padding:7px 6px;
+      font-size:clamp(.80rem,3.5vw,1rem); line-height:1.15; text-align:center;
     }
-    .button-group .btn-booking:hover{ background:#daba5f }
-    .button-group .btn-booking:focus-visible{ outline:2px solid #493914; outline-offset:3px }
+    .button-group .btn-booking{
+      grid-column:2 / span 2; grid-row:1;
+      border-color:#006d34; background:#00843e; color:#fff; font-weight:700;
+      box-shadow:0 3px 9px rgba(20,56,31,.18);
+    }
+    .button-group .btn-booking svg{ flex:0 0 19px; width:19px; height:19px }
+    .button-group .btn-booking:hover{ background:#006d34 }
+    .button-group .btn:focus-visible{ outline:2px solid #493914; outline-offset:3px }
+    .button-group .btn:nth-child(2){ grid-column:1 / span 2; grid-row:2 }
+    .button-group .btn:nth-child(3){ grid-column:3 / span 2; grid-row:2 }
 
     /* modal */
     .overlay{ position:fixed; inset:0; display:none; align-items:center; justify-content:center;
@@ -187,10 +195,9 @@
           עיסוי מפנק, עיסוי מקצועי, עיסוי בקלניקה פרטית, מתחמי ספא מפנק, מכוני עיסוי מפנק, עיסוי טנטרה
         </div>
         <div class="button-group">
-          <a class="btn btn-booking" dir="ltr" href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer">💬 WhatsApp · Booking</a>
+          <a class="btn btn-booking" dir="ltr" href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/></svg><span>WhatsApp Booking</span></a>
           <a class="btn" href="tel:+972552918156">📞 Call</a>
           <a class="btn" href="info.html">📜 Services</a>
-          <a class="btn" href="https://share.google/u5CgvcWoz3tdBZUe9" target="_blank" rel="noopener">🗺️ How to get to us</a>
         </div>
         <div class="sr-only">AUMA טנטרה בחיפה: עיסוי מפנק, עיסוי מקצועי, קליניקה פרטית נקייה, חוויה ללא מין.</div>
       </article>
@@ -206,10 +213,9 @@
              title="NAMASTE">
         <div class="caption">טיפול רגיש ומדויק, נוכחות חמימה, מרחב נקי ונעים.</div>
         <div class="button-group">
-          <a class="btn btn-booking" dir="ltr" href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer">💬 WhatsApp · Booking</a>
+          <a class="btn btn-booking" dir="ltr" href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/></svg><span>WhatsApp Booking</span></a>
           <a class="btn" href="tel:+972552918156">📞 Call</a>
           <a class="btn" href="info.html">📜 Services</a>
-          <a class="btn" href="https://share.google/u5CgvcWoz3tdBZUe9" target="_blank" rel="noopener">🗺️ How to get to us</a>
         </div>
       </article>
 
@@ -224,7 +230,7 @@
              title="מיכאל • Shiatsu • מרכז">
         <div class="caption">מיכאל — טיפול מקצועי המבוסס על רפואה סינית, שיאצו ועיסוי תאילנדי. הגעה לבית הלקוח בתיאום (מרכז הארץ).</div>
         <div class="button-group">
-          <a class="btn btn-booking" dir="ltr" href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer">💬 WhatsApp · Booking</a>
+          <a class="btn btn-booking" dir="ltr" href="https://wa.me/972552918156?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20AUMA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D." target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a13 13 0 1 1 5 5l-7 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path fill="currentColor" d="M10 9q-3 3 1 9t10 5q3-1 2-4l-4-2-2 2q-3-1-4-4l2-2-2-4q-1-1-3 0Z"/></svg><span>WhatsApp Booking</span></a>
           <a class="btn" href="tel:+972552918156">📞 Call</a>
           <a class="btn" href="#" data-open="michael">📜 Services</a>
         </div>
@@ -241,8 +247,6 @@
     <p class="foot-line">AUMA • Tantra Massage ©</p>
     <p class="foot-line">
       <a href="https://www.instagram.com/tantra_secret" target="_blank" rel="noopener">Instagram</a>
-      ·
-      <a href="info.html">How to get to us</a>
     </p>
     <p class="foot-line">Для сотрудничества: <a href="tel:+972552918156">055-291-8156</a> 🤝</p>
   </footer>
