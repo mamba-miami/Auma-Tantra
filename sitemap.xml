@@ -20,7 +20,7 @@
   <!-- Страница с информацией -->
   <url>
     <loc>https://auma.life/info.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -52,4 +52,12 @@
     <lastmod>2026-12-21</lastmod>
   </url>
 
+  <url>
+    <loc>https://auma.life/journal/ru/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://auma.life/journal/faq/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
 </urlset>
