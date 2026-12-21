@@ -87,7 +87,7 @@
     .tags{ margin-top:8px; font-size:.9rem; opacity:.95 }
     .button-group{
       display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:10px; width:100%; max-width:350px; margin:10px auto 0;
+      gap:8px; width:100%; max-width:288px; margin:10px auto 0;
     }
     .btn{
       padding:10px 14px; border:1px solid rgba(197,167,70,.7); border-radius:12px;
@@ -95,22 +95,29 @@
       color:var(--ink); font-size:1rem
     }
 
-    /* Compact, equal-sized triangular booking group. */
+    /* Match the approved 140 × 44 px mock-up, with 8 px gaps. */
     .button-group .btn{
-      display:flex; align-items:center; justify-content:center; gap:5px;
-      box-sizing:border-box; min-width:0; height:52px; padding:7px 6px;
-      font-size:clamp(.80rem,3.5vw,1rem); line-height:1.15; text-align:center;
+      display:flex; align-items:center; justify-content:center; gap:4px;
+      box-sizing:border-box; min-width:0; height:44px; padding:0 4px;
+      border:1px solid #c5a746; border-radius:12px;
+      background:#faf6ea; color:#6b5720;
+      font-size:14px; line-height:1; text-align:center; direction:ltr;
+      white-space:nowrap;
     }
     .button-group .btn-booking{
       grid-column:2 / span 2; grid-row:1;
-      border-color:#006d34; background:#00843e; color:#fff; font-weight:700;
-      box-shadow:0 3px 9px rgba(20,56,31,.18);
+      border-color:transparent; background:#00843e; color:#fff;
+      font-size:12px; font-weight:600;
     }
-    .button-group .btn-booking svg{ flex:0 0 19px; width:19px; height:19px }
+    .button-group .btn-booking svg{ flex:0 0 14px; width:14px; height:14px }
     .button-group .btn-booking:hover{ background:#006d34 }
     .button-group .btn:focus-visible{ outline:2px solid #493914; outline-offset:3px }
     .button-group .btn:nth-child(2){ grid-column:1 / span 2; grid-row:2 }
     .button-group .btn:nth-child(3){ grid-column:3 / span 2; grid-row:2 }
+    @media (max-width:340px){
+      .button-group .btn-booking{ font-size:11px; gap:3px; padding:0 2px }
+      .button-group .btn-booking svg{ flex-basis:13px; width:13px; height:13px }
+    }
 
     /* modal */
     .overlay{ position:fixed; inset:0; display:none; align-items:center; justify-content:center;
